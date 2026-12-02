@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,2.5rem) 2.
 </style></head>
 <body>
 <header class="site"><a class="brand" href="/">RealProjectCosts</a>
-<nav aria-label="Sections"><a href="#coverage">Research coverage</a><a href="#evidence">Evidence standards</a><a href="#method">Methodology</a><a href="#inquiries">Research inquiries</a></nav></header>
+<nav aria-label="Sections"><a href="#coverage">Research coverage</a><a href="#evidence">Evidence standards</a><a href="#method">Methodology</a><a href="#sources">Data sources</a><a href="#inquiries">Research inquiries</a></nav></header>
 <main>
 <div class="lead">
 <h1>Real projects. Documented costs.</h1>
@@ -42,8 +42,8 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,2.5rem) 2.
 
 <section id="coverage"><h2>Research coverage</h2>
 <p>This is everything we are working on and how far each dataset has been checked. Coverage is limited to the places and years listed. Nothing here is a national figure or a current price.</p>
-<div class="wrap"><table><thead><tr><th>Research area</th><th>Identified</th><th>Archived</th><th>Validated</th><th>Published</th><th>Status</th></tr></thead><tbody><tr><td><strong>Heat pump installations, New York</strong><div class="sub">State incentive program records, 2017 to 2019. Costs reported to the program by installers.</div></td><td class="st on" aria-label="identified: yes">●</td><td class="st on" aria-label="downloaded: yes">●</td><td class="st on" aria-label="validated: yes">●</td><td class="st off" aria-label="published: not yet">○</td><td class="word">Under review</td></tr><tr><td><strong>Heat pump installations, Oregon</strong><div class="sub">State rental-home rebate program records, 2023 to 2025. Rental housing and manufactured dwellings only.</div></td><td class="st on" aria-label="identified: yes">●</td><td class="st on" aria-label="downloaded: yes">●</td><td class="st on" aria-label="validated: yes">●</td><td class="st off" aria-label="published: not yet">○</td><td class="word">Under review</td></tr><tr><td><strong>Sewer line replacement</strong><div class="sub">Project records requested from city governments under public records laws.</div></td><td class="st on" aria-label="identified: yes">●</td><td class="st off" aria-label="downloaded: not yet">○</td><td class="st off" aria-label="validated: not yet">○</td><td class="st off" aria-label="published: not yet">○</td><td class="word">Requested</td></tr></tbody></table></div>
-<p class="sub"><strong>Identified</strong>: source found and its documentation read. <strong>Archived</strong>: an unmodified copy is on file with its hash. <strong>Validated</strong>: checked row by row, with a data-quality report. <strong>Published</strong>: findings released here, after reuse rights are confirmed in writing or by statute.</p>
+<div class="wrap"><table><thead><tr><th>Research area</th><th>Identified</th><th>Archived</th><th>Data checked</th><th>Published</th><th>Status</th></tr></thead><tbody><tr><td><strong>Heat pump installations, New York</strong><div class="sub">State incentive program records, 2017 to 2019. Costs reported to the program by installers.</div></td><td class="st on" aria-label="identified: yes">●</td><td class="st on" aria-label="downloaded: yes">●</td><td class="st on" aria-label="validated: yes">●</td><td class="st off" aria-label="published: not yet">○</td><td class="word">Under validation</td></tr><tr><td><strong>Heat pump installations, Oregon</strong><div class="sub">State rental-home rebate program records, 2023 to 2025. Rental housing and manufactured dwellings only.</div></td><td class="st on" aria-label="identified: yes">●</td><td class="st on" aria-label="downloaded: yes">●</td><td class="st on" aria-label="validated: yes">●</td><td class="st off" aria-label="published: not yet">○</td><td class="word">Under validation</td></tr><tr><td><strong>Sewer line replacement</strong><div class="sub">Project records requested from city governments under public records laws.</div></td><td class="st on" aria-label="identified: yes">●</td><td class="st off" aria-label="downloaded: not yet">○</td><td class="st off" aria-label="validated: not yet">○</td><td class="st off" aria-label="published: not yet">○</td><td class="word">Requested</td></tr></tbody></table></div>
+<p class="sub"><strong>Identified</strong>: source found and its documentation read. <strong>Archived</strong>: an unmodified copy is on file with its hash. <strong>Data checked</strong>: every row checked, with a data-quality report. <strong>Published</strong>: findings released here, after reuse rights are confirmed in writing or by statute.</p>
 <p>Our first consumer site is live: <a href="https://sewerlinecostcalculator.com/">SewerLineCostCalculator.com</a>, a sewer line cost calculator built on published cost ranges and city program terms.</p>
 </section>
 
@@ -70,6 +70,16 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,2.5rem) 2.
 <li>Historical records are labeled with their years and are not presented as current market prices.</li>
 <li>The underlying records are public. We claim no ownership of them; our work is the checking, classification and analysis.</li>
 </ul>
+</section>
+
+<section id="sources"><h2>Data source transparency</h2>
+<p>These are the sources behind the research areas above, what each publisher says its numbers are, and where reuse rights stand.</p>
+<ul>
+<li><strong>New York.</strong> New York State Energy Research and Development Authority, "NYSERDA-Supported Air Source Heat Pump Projects: 2017-2019" and its companion equipment file, on <a href="https://data.ny.gov/d/dpke-svni">data.ny.gov</a>. Project cost is the system price plus labor, as reported to the program by the installer. Evidence class B. Reuse terms are being confirmed with the publisher; nothing from this source is published here yet.</li>
+<li><strong>Oregon.</strong> Oregon Department of Energy, "Oregon Rental Home Heat Pump Program", on <a href="https://data.oregon.gov/d/cxtm-zxrj">data.oregon.gov</a>. Heat pump cost is the purchase and installation cost used to calculate the rebate, as reported to the program. Evidence class B. Data on Oregon's open data portal is in the public domain under state law (ORS 276A.368).</li>
+<li><strong>Sewer lines.</strong> Records requested from city governments. None received yet.</li>
+</ul>
+<p class="sub">Publishers have not reviewed or endorsed our analysis.</p>
 </section>
 
 <section id="inquiries"><h2>Commercial research inquiries</h2>
