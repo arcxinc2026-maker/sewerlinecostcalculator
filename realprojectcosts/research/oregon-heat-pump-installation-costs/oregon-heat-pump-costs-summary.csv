@@ -1,0 +1,26 @@
+table,group,records,cost_p10,cost_p25,cost_median,cost_p75,cost_p90,rebate_median,cost_after_rebate_median
+overall,all analyzed records,2521,4985,5350,5911,7630,9869,3000,2564
+year,2023,203,,5700,6350,8719,,3000,3111
+year,2024,1861,,5350,5872,7794,,3000,2549
+year,2025,457,,5350,5750,6518,,3000,2584
+half_year,Jul to Dec 2023,203,,5700,6350,8719,,3000,3111
+half_year,Jan to Jun 2024,1000,,5350,6024,8250,,3000,2605
+half_year,Jul to Dec 2024,861,,5209,5700,6900,,3000,2462
+half_year,Jan to Jun 2025,368,,5296,5750,6500,,3000,2480
+half_year,Jul to Dec 2025,89,,5750,6012,7100,,3450,3012
+household_group,Affordable Housing provider,450,,5217,5984,7650,,3541,2401
+household_group,Low & Moderate Income,593,,6166,7906,9353,,4260,2708
+household_group,Non Income Restricted,1478,,5209,5605,6356,,3000,2600
+county_100_plus,Lane,914,,5350,5798,6851,,3000,2605
+county_100_plus,Linn,137,,5549,5549,6330,,3000,2549
+county_100_plus,Marion,412,,5262,5587,6555,,3000,2479
+county_100_plus,Multnomah,432,,5700,6003,6400,,3000,2401
+cost_band,"Under $4,000",45,,,,,,,
+cost_band,"$4,000 to $4,999",216,,,,,,,
+cost_band,"$5,000 to $5,999",1054,,,,,,,
+cost_band,"$6,000 to $6,999",481,,,,,,,
+cost_band,"$7,000 to $7,999",125,,,,,,,
+cost_band,"$8,000 to $9,999",358,,,,,,,
+cost_band,"$10,000 to $14,999",206,,,,,,,
+cost_band,"$15,000 and over",36,,,,,,,
+note,Source: Oregon Department of Energy ORHHP dataset cxtm-zxrj retrieved 2026-12-02. Program-reported costs for rental and manufactured housing. Analysis by RealProjectCosts.,,,,,,,,
