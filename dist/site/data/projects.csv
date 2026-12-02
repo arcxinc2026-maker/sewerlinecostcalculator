@@ -1,0 +1,2 @@
+project_id,municipality,state,completion_date,work_type,method,linear_feet,total_cost,itemized_costs,municipal_reimbursement,net_homeowner_cost,source_document,source_url,evidence_class,missing_fields,date_added
+MN-MPLS-AVG-2026,Minneapolis,MN,,Replacement,Not stated,,13000,,0,13000,"Private sewer lateral repairs and replacement (city fact sheet, January 2026)",https://www.minneapolismn.gov/media/-www-content-assets/documents/Private-sewer-lateral-repairs-and-replacement.pdf,Municipal average,completion_date; method; linear_feet; itemized_costs; number of projects,2026-12-02

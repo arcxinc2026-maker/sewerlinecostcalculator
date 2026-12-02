@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sewerlinecostcalculator
+    runtime: static
+    buildCommand: echo "Prebuilt site in dist/site"
+    staticPublishPath: ./dist/site
+    domains:
+      - sewerlinecostcalculator.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin
