@@ -33,3 +33,20 @@ services:
       - path: /*
         name: X-Frame-Options
         value: sameorigin
+  - type: web
+    name: heatpumpinstallcost
+    runtime: static
+    buildCommand: echo "Prebuilt site in heatpumpinstallcost"
+    staticPublishPath: ./heatpumpinstallcost
+    domains:
+      - heatpumpinstallcost.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin
