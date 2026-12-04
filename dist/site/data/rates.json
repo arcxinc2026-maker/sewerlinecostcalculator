@@ -1,0 +1,12 @@
+{
+ "status": "withdrawn",
+ "withdrawn": "2026-12-04",
+ "reason": "These per-foot and per-item rates came from national cost guides that are not cleared for reuse. They have been withdrawn and are no longer used by the calculator.",
+ "replacement": "None. No substitute prices have been invented.",
+ "calculator": "The calculator now multiplies prices entered by the visitor and adds official municipal permit fees where published.",
+ "still_published": [
+  "/data/municipal-sewer-rules.csv",
+  "/data/projects.csv"
+ ],
+ "contact": "research@realprojectcosts.com"
+}
