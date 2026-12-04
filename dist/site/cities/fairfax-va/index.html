@@ -94,40 +94,75 @@ footer p{margin:.25rem 0}
 <p><a href="/">Estimate a job in Fairfax</a></p></article></main>
 <footer><p>Data checked December 2, 2026. An estimate here is not a quote or an inspection. Published by ARCX Inc.</p><p><a href="/methodology/">Methodology</a> · <a href="/cost-data/">Cost data</a> · <a href="/research/">Research</a> · <a href="/cities/">Cities</a> · <a href="/disclosure/">Disclosure</a> · <a href="#" onclick="return rpcConsent(event)">Cookie settings</a></p></footer>
 <script>
-function estimate(inp, RATES, CITIES) {
-  var L = Math.max(0, +inp.length || 0), lines = [];
-  function add(label, qty, unitLabel, low, high, evidence) { lines.push({label: label, qty: qty, unit: unitLabel, low: low, high: high, evidence: evidence}); }
-  var m = RATES[inp.method] || RATES.open;
-  add(m.label, L, 'ft', L * m.low, L * m.high, m.evidence);
-  var s = Math.max(0, +inp.slab || 0); if (s) add(RATES.slab.label, s, 'ft', s * RATES.slab.low, s * RATES.slab.high, RATES.slab.evidence);
-  var lw = Math.max(0, +inp.lawn || 0); if (lw) add(RATES.lawn.label, lw, 'sq ft', lw * RATES.lawn.low, lw * RATES.lawn.high, RATES.lawn.evidence);
-  var hd = Math.max(0, +inp.hard || 0); if (hd) add(RATES.hard.label, hd, 'sq ft', hd * RATES.hard.low, hd * RATES.hard.high, RATES.hard.evidence);
-  if (inp.inspect) add(RATES.inspect.label, 1, '', RATES.inspect.low, RATES.inspect.high, RATES.inspect.evidence);
+function estimate(inp, FIELDS, CITIES) {
+  var L = Math.max(0, +inp.length || 0), lines = [], missing = [];
+  var P = inp.prices || {};
+  function price(k) {
+    var v = P[k];
+    if (v === '' || v === null || v === undefined) return null;
+    v = +v;
+    return (isFinite(v) && v >= 0) ? v : null;
+  }
+  function add(label, qty, unit, rate, evidence) {
+    lines.push({label: label, qty: qty, unit: unit, rate: rate, amount: qty * rate, evidence: evidence});
+  }
+  var YOURS = 'Your quoted price';
+  var mLabel = FIELDS.methods[inp.method] || FIELDS.methods.open;
+  var p = price('main');
+  if (p !== null && L > 0) add(mLabel, L, 'ft', p, YOURS); else missing.push(mLabel);
+
+  [['slab', Math.max(0, +inp.slab || 0), 'ft'],
+   ['lawn', Math.max(0, +inp.lawn || 0), 'sq ft'],
+   ['hard', Math.max(0, +inp.hard || 0), 'sq ft']].forEach(function (row) {
+    var k = row[0], q = row[1], u = row[2];
+    if (!q) return;
+    var r = price(k);
+    if (r !== null) add(FIELDS.labels[k], q, u, r, YOURS); else missing.push(FIELDS.labels[k]);
+  });
+
+  ['inspect', 'cleanout'].forEach(function (k) {
+    if (!inp[k]) return;
+    var r = price(k);
+    if (r !== null) add(FIELDS.labels[k], 1, '', r, YOURS); else missing.push(FIELDS.labels[k]);
+  });
+
   var c = CITIES[inp.city];
-  if (c && c.permit_calc) { var fee = c.permit_calc.base + Math.max(0, L - c.permit_calc.included_ft) * c.permit_calc.per_ft; add('Permit (' + c.name + ' fee schedule)', 1, '', fee, fee, 'Official fee schedule'); }
-  else add(RATES.permit.label, 1, '', RATES.permit.low, RATES.permit.high, RATES.permit.evidence);
-  if (inp.cleanout) add(RATES.cleanout.label, 1, '', RATES.cleanout.low, RATES.cleanout.high, RATES.cleanout.evidence);
-  var low = 0, high = 0; lines.forEach(function (l) { low += l.low; high += l.high; });
-  function r10(n) { return Math.round(n / 10) * 10; }
-  return {low: r10(low), high: r10(high), lines: lines};
+  if (c && c.permit_calc) {
+    var fee = c.permit_calc.base + Math.max(0, L - c.permit_calc.included_ft) * c.permit_calc.per_ft;
+    add('Permit (' + c.name + ' fee schedule)', 1, '', fee, 'Official fee schedule');
+  } else {
+    var pr = price('permit');
+    if (pr !== null) add(FIELDS.labels.permit, 1, '', pr, YOURS); else missing.push(FIELDS.labels.permit);
+  }
+
+  var total = 0;
+  lines.forEach(function (l) { total += l.amount; });
+  return {total: total, lines: lines, missing: missing, priced: lines.length};
 }
-var RATES={"open": {"label": "Open trench (dig and replace)", "low": 50, "high": 250, "evidence": "Published cost-guide estimate"}, "burst": {"label": "Pipe bursting", "low": 60, "high": 200, "evidence": "Published cost-guide estimate"}, "lining": {"label": "Pipe lining (cured in place)", "low": 80, "high": 250, "evidence": "Published cost-guide estimate"}, "slab": {"label": "Added cost under a slab", "low": 150, "high": 350, "evidence": "Published cost-guide estimate"}, "lawn": {"label": "Lawn restoration", "low": 1, "high": 12, "evidence": "Published cost-guide estimate"}, "hard": {"label": "Driveway or other hard surface", "low": 3, "high": 25, "evidence": "Published cost-guide estimate"}, "inspect": {"label": "Camera inspection", "low": 100, "high": 500, "evidence": "Published cost-guide estimate"}, "permit": {"label": "Permit (no city selected)", "low": 30, "high": 500, "evidence": "Published cost-guide estimate"}, "cleanout": {"label": "New cleanout", "low": 500, "high": 2000, "evidence": "Published cost-guide estimate"}};var CITIES={"minneapolis-mn": {"name": "Minneapolis", "permit_calc": {"base": 160, "included_ft": 75, "per_ft": 1.4}, "model": "Financing on the property tax bill"}, "st-louis-mo": {"name": "St. Louis", "permit_calc": null, "model": "City repair under the street, funded by a yearly fee"}, "fairfax-va": {"name": "Fairfax", "permit_calc": null, "model": "Percentage reimbursement"}, "st-petersburg-fl": {"name": "St. Petersburg", "permit_calc": null, "model": "Capped rebate"}, "oakland-ca": {"name": "Oakland", "permit_calc": null, "model": "Mandatory inspection, no subsidy"}};
+var FIELDS={"methods": {"open": "Open trench (dig and replace)", "burst": "Pipe bursting", "lining": "Pipe lining (cured in place)"}, "labels": {"slab": "Added cost under a slab", "lawn": "Lawn restoration", "hard": "Driveway or other hard surface", "inspect": "Camera inspection", "cleanout": "New cleanout", "permit": "Permit (no city selected)"}};var CITIES={"minneapolis-mn": {"name": "Minneapolis", "permit_calc": {"base": 160, "included_ft": 75, "per_ft": 1.4}, "model": "Financing on the property tax bill"}, "st-louis-mo": {"name": "St. Louis", "permit_calc": null, "model": "City repair under the street, funded by a yearly fee"}, "fairfax-va": {"name": "Fairfax", "permit_calc": null, "model": "Percentage reimbursement"}, "st-petersburg-fl": {"name": "St. Petersburg", "permit_calc": null, "model": "Capped rebate"}, "oakland-ca": {"name": "Oakland", "permit_calc": null, "model": "Mandatory inspection, no subsidy"}};
 (function(){var f=document.getElementById('calc');if(!f)return;
 var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-var chip={'Published cost-guide estimate':'guide','Municipal average':'muni','Official fee schedule':'fee'};
-function read(){return{length:f.length.value,method:f.method.value,slab:f.slab.value,lawn:f.lawn.value,hard:f.hard.value,inspect:f.inspect.checked,cleanout:f.cleanout.checked,city:f.city.value};}
-function render(){var i=read(),L=+i.length;var range=document.getElementById('r-range'),sub=document.getElementById('r-sub'),body=document.getElementById('r-lines'),city=document.getElementById('r-city');
-if(!(L>=1&&L<=500)){range.textContent='Enter a length from 1 to 500 feet';sub.textContent='';body.innerHTML='';return;}
-var e=estimate(i,RATES,CITIES);range.textContent=fmt.format(e.low)+' to '+fmt.format(e.high);
-sub.textContent=L+' feet by '+RATES[i.method].label.toLowerCase()+', before anything the range leaves out.';
-body.innerHTML='';e.lines.forEach(function(l){var tr=document.createElement('tr');
-[[l.label,''],[l.qty+(l.unit?' '+l.unit:''),'num'],[fmt.format(l.low),'num'],[fmt.format(l.high),'num']].forEach(function(c){var td=document.createElement('td');td.textContent=c[0];if(c[1])td.className=c[1];tr.appendChild(td);});
-var td=document.createElement('td'),s=document.createElement('span');s.className='chip chip-'+(chip[l.evidence]||'guide');s.textContent=l.evidence;td.appendChild(s);tr.appendChild(td);body.appendChild(tr);});
+var rate=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+var chip={'Your quoted price':'inv','Official fee schedule':'fee'};
+function v(n){return f[n]?f[n].value:'';}
+function read(){return{length:v('length'),method:f.method.value,slab:v('slab'),lawn:v('lawn'),hard:v('hard'),inspect:f.inspect.checked,cleanout:f.cleanout.checked,city:f.city.value,
+prices:{main:v('pmain'),slab:v('pslab'),lawn:v('plawn'),hard:v('phard'),inspect:v('pinspect'),cleanout:v('pcleanout'),permit:v('ppermit')}};}
+function render(){var i=read(),L=+i.length;
+var out=document.getElementById('r-range'),sub=document.getElementById('r-sub'),body=document.getElementById('r-lines'),miss=document.getElementById('r-missing'),city=document.getElementById('r-city');
+body.innerHTML='';
+if(!(L>=1&&L<=500)){out.textContent='Enter a length from 1 to 500 feet';sub.textContent='';miss.textContent='';city.textContent='';return;}
+var e=estimate(i,FIELDS,CITIES);
+if(!e.priced){out.textContent='Enter at least one price';sub.textContent='This adds up the prices you enter. It does not estimate prices for you.';}
+else{out.textContent=fmt.format(e.total);sub.textContent=L+' feet by '+(FIELDS.methods[i.method]||'').toLowerCase()+', from the prices you entered.';}
+e.lines.forEach(function(l){var tr=document.createElement('tr');
+[[l.label,''],[l.qty+(l.unit?' '+l.unit:''),'num'],[rate.format(l.rate)+(l.unit?' per '+l.unit:''),'num'],[fmt.format(l.amount),'num']].forEach(function(c){var td=document.createElement('td');td.textContent=c[0];if(c[1])td.className=c[1];tr.appendChild(td);});
+var td=document.createElement('td'),sp=document.createElement('span');sp.className='chip chip-'+(chip[l.evidence]||'guide');sp.textContent=l.evidence;td.appendChild(sp);tr.appendChild(td);body.appendChild(tr);});
+miss.textContent=e.missing.length?('Not included, because you left the price blank: '+e.missing.join(', ')+'.'):'';
 var c=CITIES[i.city];city.textContent=c?(c.name+': '+c.model.toLowerCase()+'. See the city page for who qualifies.'):'';}
 var started=false,done=false,timer=null;
 function track(n,d){if(window.umami&&typeof umami.track==='function')umami.track(n,d);if(window.rpcTrack)rpcTrack(n,d);}
 function start(){if(!started){started=true;track('calculator_start');}}
-function complete(){var L=+f.length.value;if(done||!(L>=1&&L<=500))return;done=true;track('calculator_complete',{method:f.method.value});}
+function complete(){var L=+f.length.value;if(done||!(L>=1&&L<=500))return;var e=estimate(read(),FIELDS,CITIES);if(!e.priced)return;done=true;track('calculator_complete',{method:f.method.value,lines:e.priced});}
 function used(){render();start();clearTimeout(timer);timer=setTimeout(complete,4000);}
 f.addEventListener('submit',function(ev){ev.preventDefault();render();start();complete();});f.addEventListener('input',used);f.addEventListener('change',used);render();})();
 </script></body></html>
