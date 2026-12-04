@@ -77,13 +77,38 @@ footer p{max-width:66rem;margin:0 auto}
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.5rem .75rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
 nav a[aria-current="page"]{font-weight:700}
 footer p{margin:.25rem 0}
+
+/* Stacked tables on narrow screens: a horizontal scroll hid the money column, so below 44rem each row becomes a labelled block. Labels come from the header cells, applied as data-l by a small script. */
+@media (max-width:44rem){
+ table.ledger{min-width:0}
+ .scroll,.wrap{overflow-x:visible}
+ .stackable{border:0;background:transparent;display:block}
+ .stackable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .stackable tbody{display:block}
+ .stackable tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;margin:0 0 .55rem}
+ .stackable tbody tr>*{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;border:0;padding:.22rem 0;text-align:right;font-weight:400}
+ .stackable tbody tr>*:first-child{font-weight:600;text-align:left;border-bottom:1px solid var(--line);padding-bottom:.4rem;margin-bottom:.25rem;min-width:0}
+ .stackable tbody tr>*::before{content:attr(data-l);font:600 .74rem/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;flex:0 0 auto}
+ .stackable tbody tr>*:first-child::before{display:none}
+ .stackable tbody tr>*:empty{display:none}
+}
+/* Primary action: full width and unmissable on the calculator. */
+.calc button[type=submit]{width:100%;padding:.8rem 1rem;font-size:1rem}
+details.extras{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+details.extras>summary{font:600 .95rem var(--body);cursor:pointer;color:var(--accent);list-style:none}
+details.extras>summary::-webkit-details-marker{display:none}
+details.extras>summary::before{content:"+ ";font-weight:700}
+details.extras[open]>summary::before{content:"\2212 "}
+.who{margin-top:2rem;padding:1rem 1.15rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+.who h2{font-size:1rem;margin:0 0 .4rem}
+.who p{margin:.35rem 0}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Sewer Line Cost Calculator</a><nav aria-label="Sections"><a href="/" aria-current="page">Calculator</a><a href="/cost-data/">Cost data</a><a href="/methodology/">Methodology</a><a href="/trenchless-vs-dig/">Trenchless or dig</a><a href="/repair-vs-replace/">Repair or replace</a><a href="/cities/">Cities</a><a href="/research/">Research</a><a href="/disclosure/">Disclosure</a></nav></header>
 <main id="main"><article>
 <h1>What does sewer line replacement actually cost?</h1>
 <p class="lead">Put in the prices your contractor quoted and this works out the job total, with your city's real permit fee where one is published. We also publish what five cities require, and what help they offer.</p>
-<p class="notice"><strong>We no longer supply default prices.</strong> Every rate this calculator used to start from came from national cost guides we have not cleared for reuse, so we have paused them rather than ship figures we cannot stand behind. We will not invent replacements. We hold 0 completed-project records so far and have public records requests open with city lateral programs. <a href="/methodology/">How we classify evidence</a>.</p>
+<p class="small"><strong>This tool supplies no prices of its own.</strong> It adds up the prices you enter. <a href="#pricing-note">Why we withdrew ours</a>.</p>
 <noscript><p class="notice">The calculator needs JavaScript to add up your prices. The city pages below work without it.</p></noscript>
 <div class="calc-wrap">
 <form id="calc" class="calc" novalidate>
@@ -109,6 +134,7 @@ footer p{margin:.25rem 0}
 <p class="small">Leave a field blank and that line is left out of the total. We do not supply default prices. <a href="/methodology/">Why</a>.</p>
 <label for="f-pmain">Price per foot for the pipe work, as quoted to you</label>
 <input id="f-pmain" name="pmain" type="number" inputmode="decimal" min="0" max="2000" step="any" placeholder="e.g. 95">
+<details class="extras"><summary>Add prices for extras</summary>
 <label for="f-pslab">Added price per foot under a slab</label>
 <input id="f-pslab" name="pslab" type="number" inputmode="decimal" min="0" max="2000" step="any" placeholder="blank to skip">
 <label for="f-plawn">Lawn restoration, price per square foot</label>
@@ -121,6 +147,7 @@ footer p{margin:.25rem 0}
 <input id="f-pcleanout" name="pcleanout" type="number" inputmode="decimal" min="0" max="50000" step="any" placeholder="blank to skip">
 <label for="f-ppermit">Permit, total price (used only if your city is not listed)</label>
 <input id="f-ppermit" name="ppermit" type="number" inputmode="decimal" min="0" max="50000" step="any" placeholder="blank to skip">
+</details>
 <button type="submit">Work out the total</button>
 </form>
 <div class="result" aria-live="polite">
@@ -143,7 +170,7 @@ footer p{margin:.25rem 0}
 <h2>One city's real numbers</h2>
 <p>Minneapolis reports an average replacement cost of <strong>$13,000</strong>. HomeAdvisor's national average for sewer line work is <strong>$3,319</strong>. The two figures do not measure the same thing. <a href="/research/">Read what explains the gap, and what does not</a>.</p>
 </section>
-<section>
+<section id="pricing-note">
 <h2>Why this calculator no longer supplies prices</h2>
 <ul>
 <li><strong>Every default rate we used came from a national cost guide.</strong> Angi, HomeAdvisor and HomeGuide. Angi and HomeAdvisor belong to one company, so what looked like two sources was one.</li>
@@ -151,15 +178,28 @@ footer p{margin:.25rem 0}
 <li><strong>We will not invent replacements.</strong> Making up a per-foot rate to fill the gap would be worse than having none.</li>
 <li><strong>So the calculator now adds up your numbers.</strong> Put in what your contractor quoted and it works out the job total, with your city's real permit fee where we have published one.</li>
 </ul>
-<p>The municipal research below is unaffected: city rules, assistance programs and official fee schedules are public records and stay published with attribution.</p>
+<p>We hold 0 completed-project records so far and have public records requests open with city lateral programs. The municipal research below is unaffected: city rules, assistance programs and official fee schedules are public records and stay published with attribution.</p>
 <p><a href="/methodology/">How we classify evidence</a>. <a href="/cost-data/">Every figure and its source</a>.</p></section>
 <section>
 <h2>Rules and help in five cities</h2>
 <p>Who owns the pipe under the street, and whether the city helps pay, changes from one city to the next.</p>
 <ul class="cards"><li><a href="/cities/minneapolis-mn/"><strong>Minneapolis, Minnesota</strong><span>Financing on the property tax bill</span></a></li><li><a href="/cities/st-louis-mo/"><strong>St. Louis, Missouri</strong><span>City repair under the street, funded by a yearly fee</span></a></li><li><a href="/cities/fairfax-va/"><strong>Fairfax, Virginia</strong><span>Percentage reimbursement</span></a></li><li><a href="/cities/st-petersburg-fl/"><strong>St. Petersburg, Florida</strong><span>Capped rebate</span></a></li><li><a href="/cities/oakland-ca/"><strong>Oakland, California</strong><span>Mandatory inspection, no subsidy</span></a></li></ul>
-</section></article></main>
+</section>
+<div class="who">
+<h2>Who publishes this</h2>
+<p>SewerLineCostCalculator.com is published by <strong>ARCX Inc.</strong>, a small independent research company registered in the United States. Research is carried out by Kelly Sciandra.</p>
+<p>We are not a contractor, we do not sell leads, and we are not paid by anyone named on this site. We take no advertising at present.</p>
+<p><strong>How we work.</strong> Every figure we publish carries the source it came from and a label saying what kind of evidence it is: an official fee schedule, a municipal average, a published cost-guide estimate, or a completed project record. Where a figure's sample size or time period is unknown, we say so rather than smoothing it over. Where we have not cleared a source for reuse, we withdraw it rather than publish it. <a href="/methodology/">Read the method in full</a>.</p>
+<p>Write to us at <a href="mailto:research@realprojectcosts.com">research@realprojectcosts.com</a>, or ARCX Inc., PO Box 1034, Oak Bluffs, MA 02557. Corrections are welcome and we publish them.</p>
+</div></article></main>
 <footer><p>Data checked December 2, 2026. An estimate here is not a quote or an inspection. Published by ARCX Inc.</p><p><a href="/methodology/">Methodology</a> · <a href="/cost-data/">Cost data</a> · <a href="/research/">Research</a> · <a href="/cities/">Cities</a> · <a href="/disclosure/">Disclosure</a> · <a href="#" onclick="return rpcConsent(event)">Cookie settings</a></p></footer>
 <script>
+(function(){function lab(t){if(!t||t.dataset.stacked)return;var h=t.tHead&&t.tHead.rows[0];if(!h)return;var hs=[].map.call(h.cells,function(c){return c.textContent.trim()});
+[].forEach.call(t.tBodies,function(b){[].forEach.call(b.rows,function(r){[].forEach.call(r.cells,function(c,i){if(hs[i])c.setAttribute('data-l',hs[i]);});});});
+t.classList.add('stackable');t.dataset.stacked='1';}
+function run(){[].forEach.call(document.querySelectorAll('table'),lab);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.rpcStack=run;})();
 function estimate(inp, FIELDS, CITIES) {
   var L = Math.max(0, +inp.length || 0), lines = [], missing = [];
   var P = inp.prices || {};
@@ -224,7 +264,7 @@ e.lines.forEach(function(l){var tr=document.createElement('tr');
 [[l.label,''],[l.qty+(l.unit?' '+l.unit:''),'num'],[rate.format(l.rate)+(l.unit?' per '+l.unit:''),'num'],[fmt.format(l.amount),'num']].forEach(function(c){var td=document.createElement('td');td.textContent=c[0];if(c[1])td.className=c[1];tr.appendChild(td);});
 var td=document.createElement('td'),sp=document.createElement('span');sp.className='chip chip-'+(chip[l.evidence]||'guide');sp.textContent=l.evidence;td.appendChild(sp);tr.appendChild(td);body.appendChild(tr);});
 miss.textContent=e.missing.length?('Not included, because you left the price blank: '+e.missing.join(', ')+'.'):'';
-var c=CITIES[i.city];city.textContent=c?(c.name+': '+c.model.toLowerCase()+'. See the city page for who qualifies.'):'';}
+var c=CITIES[i.city];city.textContent=c?(c.name+': '+c.model.toLowerCase()+'. See the city page for who qualifies.'):'';if(window.rpcStack)rpcStack();}
 var started=false,done=false,timer=null;
 function track(n,d){if(window.umami&&typeof umami.track==='function')umami.track(n,d);if(window.rpcTrack)rpcTrack(n,d);}
 function start(){if(!started){started=true;track('calculator_start');}}
