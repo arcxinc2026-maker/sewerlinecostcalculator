@@ -47,13 +47,13 @@ header.site{display:flex;justify-content:space-between;align-items:center;flex-w
 
 <h2>Figures by system type</h2>
 <div class="wrap"><table><thead><tr><th>System</th><th>Marketplace quotes</th><th>Published estimates</th></tr></thead><tbody>
-<tr><th scope="row">Single-zone ductless</th><td>Not published</td><td>About $3,250 (This Old House, 2026). $1,300 to $8,000 for a mini-split (Angi, 2022)</td></tr>
+<tr><th scope="row">Single-zone ductless</th><td>Not published</td><td>$1,300 to $8,000 for a mini-split (Angi, 2022)</td></tr>
 <tr><th scope="row">Multi-zone ductless</th><td>$25,957 average</td><td>$1,300 to $8,000 for a mini-split, zones not separated (Angi, 2022)</td></tr>
-<tr><th scope="row">Central ducted</th><td>$14,529 average</td><td>$8,042 average, and about $12,000 for a 2,000 square foot home (This Old House, 2026). $4,500 to $8,000 (Angi, 2022)</td></tr>
+<tr><th scope="row">Central ducted</th><td>$14,529 average</td><td>$4,500 to $8,000 (Angi, 2022)</td></tr>
 <tr><th scope="row">Hybrid</th><td>$14,353 average</td><td>$2,500 to $10,000 (Angi, 2022)</td></tr>
 <tr><th scope="row">All types</th><td>$15,393 average</td><td>$5,889 average, typical range $4,193 to $7,599 (Angi, 2022)</td></tr>
 </tbody></table></div>
-<p class="small">Marketplace quotes: <a href="https://www.energysage.com/heat-pumps/costs-and-benefits-air-source-heat-pumps/" rel="noopener">EnergySage</a>, updated March 2026, before incentives. Published estimates: <a href="https://www.thisoldhouse.com/heating-cooling/heat-pump-cost" rel="noopener">This Old House</a>, updated October 2026, and <a href="https://www.angi.com/articles/how-much-does-heat-pump-cost.htm" rel="noopener">Angi</a>, updated November 2022. We cite these figures as reported and link to each source. We have not checked them against invoices.</p>
+<p class="small">Marketplace quotes: <a href="https://www.energysage.com/heat-pumps/costs-and-benefits-air-source-heat-pumps/" rel="noopener">EnergySage</a>, updated March 2026, before incentives. Published estimates: <a href="https://www.angi.com/articles/how-much-does-heat-pump-cost.htm" rel="noopener">Angi</a>, updated November 2022. We cite these figures as reported and link to each source. We have not checked them against invoices.</p>
 
 <h2>What real project records show</h2>
 <div class="stats">
@@ -68,7 +68,7 @@ header.site{display:flex;justify-content:space-between;align-items:center;flex-w
 <ul>
 <li><strong>Quotes are not completed jobs.</strong> A marketplace average reflects what installers offered to the shoppers who used that marketplace. EnergySage says most of its quotes come from Massachusetts.</li>
 <li><strong>Scope differs.</strong> A whole-home multi-zone system is a different job from one ductless unit in one room. Some figures include duct or electrical work and some do not.</li>
-<li><strong>Dates differ.</strong> Angi's figures were last updated in November 2022. The EnergySage and This Old House figures are from 2026.</li>
+<li><strong>Dates differ.</strong> Angi's figures were last updated in November 2022. The EnergySage figures are from 2026.</li>
 <li><strong>Who is counted differs.</strong> The Oregon records are rental and manufactured housing in a rebate program. They say little about a large owner-occupied house elsewhere.</li>
 </ul>
 <p>For that reason this site never averages the three kinds of figure, never adjusts them by region and gives no price by brand.</p>
@@ -93,9 +93,9 @@ header.site{display:flex;justify-content:space-between;align-items:center;flex-w
 <script>
 (function(){
 var Q={single:null,multi:[25957,'ductless systems, which it describes as multi-zone'],ducted:[14529,'ducted systems'],hybrid:[14353,'hybrid systems, a heat pump paired with a furnace']};
-var A='Angi, November 2022',H='This Old House, October 2026',MS='$1,300 to $8,000 for a mini-split, unit and installation, with zones not separated';
-var G={single:[[H,'about $3,250 for a single room or zone',3250,3250],[A,MS,1300,8000]],multi:[[A,MS,1300,8000]],ducted:[[H,'$8,042 national average for a central ducted heat pump',8042,8042],[H,'about $12,000 for a 2,000 square foot home needing 3 to 5 tons',12000,12000],[A,'$4,500 to $8,000 for a ducted air-source system',4500,8000]],hybrid:[[A,'$2,500 to $10,000 for a hybrid system',2500,10000]]};
-var N={single:'EnergySage does not publish a single-zone figure. Its ductless average covers multi-zone systems.',multi:'This Old House prices one zone at about $3,250 and gives no multi-zone figure.',ducted:'',hybrid:'This Old House gives no hybrid figure.'};
+var A='Angi, November 2022',MS='$1,300 to $8,000 for a mini-split, unit and installation, with zones not separated';
+var G={single:[[A,MS,1300,8000]],multi:[[A,MS,1300,8000]],ducted:[[A,'$4,500 to $8,000 for a ducted air-source system',4500,8000]],hybrid:[[A,'$2,500 to $10,000 for a hybrid system',2500,10000]]};
+var N={single:'EnergySage does not publish a single-zone figure. Its ductless average covers multi-zone systems.',multi:'Angi does not separate zones; its mini-split range covers one or more zones.',ducted:'',hybrid:''};
 var L={single:'a single-zone ductless system',multi:'a multi-zone ductless system',ducted:'a central ducted system',hybrid:'a hybrid system'};
 var f=document.getElementById('calc'),out=document.getElementById('out'),row=document.getElementById('ductrow');
 function m(n){return '$'+n.toLocaleString('en-US');}
