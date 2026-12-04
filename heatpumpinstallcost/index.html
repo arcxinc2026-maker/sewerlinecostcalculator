@@ -142,9 +142,9 @@ out.appendChild(c4);}
 var sent=false;function used(){render();if(!sent&&window.umami&&typeof umami.track==='function'){sent=true;umami.track('calculator_used',{type:f.type.value});}}
 f.addEventListener('change',used);f.addEventListener('submit',function(e){e.preventDefault();});render();})();
 </script>
-<script>(function(){function lab(t){if(!t||t.dataset.stacked)return;var h=t.tHead&&t.tHead.rows[0];if(!h)return;var hs=[].map.call(h.cells,function(c){return c.textContent.trim()});
+<script>(function(){function lab(t){if(!t)return;var h=t.tHead&&t.tHead.rows[0];if(!h)return;var hs=[].map.call(h.cells,function(c){return c.textContent.trim()});
 [].forEach.call(t.tBodies,function(b){[].forEach.call(b.rows,function(r){[].forEach.call(r.cells,function(c,i){if(hs[i])c.setAttribute('data-l',hs[i]);});});});
-t.classList.add('stackable');t.dataset.stacked='1';}
+t.classList.add('stackable');}
 function run(){[].forEach.call(document.querySelectorAll('table'),lab);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 window.rpcStack=run;})();</script>

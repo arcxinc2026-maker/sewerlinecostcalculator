@@ -128,9 +128,9 @@ details.extras[open]>summary::before{content:"\2212 "}
 <div class="scroll"><table><thead><tr><th>ID</th><th>City</th><th>State</th><th>Work</th><th>Method</th><th class="num">Feet</th><th class="num">Total cost</th><th>Evidence</th><th>Missing fields</th></tr></thead><tbody><tr><td>MN-MPLS-AVG-2026</td><td>Minneapolis</td><td>MN</td><td>Replacement</td><td>Not stated</td><td>&mdash;</td><td>13000</td><td>Municipal average</td><td>completion_date; method; linear_feet; itemized_costs; number of projects</td></tr></tbody></table></div></article></main>
 <footer><p>Data checked December 2, 2026. An estimate here is not a quote or an inspection. Published by ARCX Inc.</p><p><a href="/methodology/">Methodology</a> · <a href="/cost-data/">Cost data</a> · <a href="/research/">Research</a> · <a href="/cities/">Cities</a> · <a href="/disclosure/">Disclosure</a> · <a href="#" onclick="return rpcConsent(event)">Cookie settings</a></p></footer>
 <script>
-(function(){function lab(t){if(!t||t.dataset.stacked)return;var h=t.tHead&&t.tHead.rows[0];if(!h)return;var hs=[].map.call(h.cells,function(c){return c.textContent.trim()});
+(function(){function lab(t){if(!t)return;var h=t.tHead&&t.tHead.rows[0];if(!h)return;var hs=[].map.call(h.cells,function(c){return c.textContent.trim()});
 [].forEach.call(t.tBodies,function(b){[].forEach.call(b.rows,function(r){[].forEach.call(r.cells,function(c,i){if(hs[i])c.setAttribute('data-l',hs[i]);});});});
-t.classList.add('stackable');t.dataset.stacked='1';}
+t.classList.add('stackable');}
 function run(){[].forEach.call(document.querySelectorAll('table'),lab);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 window.rpcStack=run;})();
